@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
 
@@ -44,7 +43,7 @@ export default function Login() {
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            PADADA-PEIMS
+            LOWER KATIPUNAN - PEIMS
           </h1>
 
           <p className="mt-2 text-sm text-slate-500">

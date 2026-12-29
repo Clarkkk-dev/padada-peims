@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 
 import Modal from "../components/ui/Modal";
@@ -45,8 +44,7 @@ const EMPTY_FORM = {
 const inputClass =
   "w-full border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-blue-700 focus:ring-1 focus:ring-blue-700";
 
-const labelClass =
-  "mb-1.5 block text-sm font-semibold text-slate-700";
+const labelClass = "mb-1.5 block text-sm font-semibold text-slate-700";
 
 // DETERMINE PROPERTY STATUS
 function getRecordStatus(record) {
@@ -114,12 +112,11 @@ export default function Inventory() {
     setError("");
 
     try {
-      const [inventoryData, officeData, categoryData] =
-        await Promise.all([
-          getPropertyRecords(),
-          getActiveOffices(),
-          getActiveCategories(),
-        ]);
+      const [inventoryData, officeData, categoryData] = await Promise.all([
+        getPropertyRecords(),
+        getActiveOffices(),
+        getActiveCategories(),
+      ]);
 
       setRecords(inventoryData || []);
       setOffices(officeData || []);
@@ -146,8 +143,7 @@ export default function Inventory() {
         record.categories?.category_name?.toLowerCase().includes(searchText);
 
       const matchesOffice =
-        officeFilter === "all" ||
-        record.office_id === officeFilter;
+        officeFilter === "all" || record.office_id === officeFilter;
 
       const matchesStatus =
         statusFilter === "all" ||
@@ -165,7 +161,7 @@ export default function Inventory() {
   // PAGINATION CALCULATIONS
   const totalPages = Math.max(
     1,
-    Math.ceil(filteredRecords.length / ITEMS_PER_PAGE)
+    Math.ceil(filteredRecords.length / ITEMS_PER_PAGE),
   );
 
   // PREVENT INVALID PAGE AFTER RECORD DELETION
@@ -178,12 +174,12 @@ export default function Inventory() {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = Math.min(
     startIndex + ITEMS_PER_PAGE,
-    filteredRecords.length
+    filteredRecords.length,
   );
 
   const paginatedRecords = filteredRecords.slice(
     startIndex,
-    startIndex + ITEMS_PER_PAGE
+    startIndex + ITEMS_PER_PAGE,
   );
 
   // OPEN ADD FORM
@@ -214,10 +210,10 @@ export default function Inventory() {
       unit_value: String(record.unit_value ?? 0),
       balance_pec: String(record.balance_pec ?? 0),
       physical_count_serviceable: String(
-        record.physical_count_serviceable ?? 0
+        record.physical_count_serviceable ?? 0,
       ),
       physical_count_unserviceable: String(
-        record.physical_count_unserviceable ?? 0
+        record.physical_count_unserviceable ?? 0,
       ),
       remarks: record.remarks || "",
     });
@@ -280,8 +276,7 @@ export default function Inventory() {
 
     if (
       numericFields.some(
-        (value) =>
-          value === "" || !Number.isFinite(Number(value))
+        (value) => value === "" || !Number.isFinite(Number(value)),
       )
     ) {
       setFormError("Please enter valid numeric values.");
@@ -299,11 +294,7 @@ export default function Inventory() {
       form.physical_count_unserviceable,
     ];
 
-    if (
-      quantityFields.some(
-        (value) => !Number.isInteger(Number(value))
-      )
-    ) {
+    if (quantityFields.some((value) => !Number.isInteger(Number(value)))) {
       setFormError("Property quantities must be whole numbers.");
       return;
     }
@@ -334,7 +325,7 @@ export default function Inventory() {
   // DELETE PROPERTY
   async function handleDelete(record) {
     const confirmed = window.confirm(
-      `Are you sure you want to permanently delete "${record.property_name}"? This action cannot be undone.`
+      `Are you sure you want to permanently delete "${record.property_name}"? This action cannot be undone.`,
     );
 
     if (!confirmed) return;
@@ -353,22 +344,19 @@ export default function Inventory() {
 
   // TOTAL PHYSICAL UNITS IN FILTERED RECORDS
   const totalServiceable = filteredRecords.reduce(
-    (sum, record) =>
-      sum + Number(record.physical_count_serviceable || 0),
-    0
+    (sum, record) => sum + Number(record.physical_count_serviceable || 0),
+    0,
   );
 
   const totalUnserviceable = filteredRecords.reduce(
-    (sum, record) =>
-      sum + Number(record.physical_count_unserviceable || 0),
-    0
+    (sum, record) => sum + Number(record.physical_count_unserviceable || 0),
+    0,
   );
 
   const totalPhysicalUnits = totalServiceable + totalUnserviceable;
 
   return (
     <div className="space-y-5">
-
       {/* PAGE HEADER */}
       <div className="flex flex-col justify-between gap-4 border-l-4 border-yellow-400 pl-4 sm:flex-row sm:items-center">
         <div>
@@ -415,20 +403,21 @@ export default function Inventory() {
 
       {offices.length === 0 && (
         <div className="border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          No active offices found. Create or activate an office before adding property records.
+          No active offices found. Create or activate an office before adding
+          property records.
         </div>
       )}
 
       {categories.length === 0 && (
         <div className="border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          No active categories found. Create or activate a category before adding property records.
+          No active categories found. Create or activate a category before
+          adding property records.
         </div>
       )}
 
       {/* SEARCH AND FILTER TOOLBAR */}
       <div className="border border-slate-200 bg-white p-4 shadow-sm">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(220px,1fr)_220px_200px_auto]">
-
           {/* SEARCH */}
           <div className="relative">
             <Search
@@ -480,87 +469,62 @@ export default function Inventory() {
             disabled={loading}
             className="inline-flex items-center justify-center gap-2 border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
           >
-            <RefreshCw
-              size={16}
-              className={loading ? "animate-spin" : ""}
-            />
+            <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
             Refresh
           </button>
-
         </div>
       </div>
 
       {/* INVENTORY SUMMARY */}
-      
-{/* INVENTORY SUMMARY */}
-<div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
 
-  {/* TOTAL PHYSICAL UNITS */}
-  <div className="border border-slate-200 bg-white p-4 shadow-sm">
-    <div className="flex items-center justify-between">
-      <p className="text-sm text-slate-500">
-        Total Physical Units
-      </p>
+      {/* INVENTORY SUMMARY */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {/* TOTAL PHYSICAL UNITS */}
+        <div className="border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-slate-500">Total Physical Units</p>
 
-      <PackageCheck
-        size={50}
-        className="text-[#042352]"
-      />
-    </div>
+            <PackageCheck size={50} className="text-[#042352]" />
+          </div>
 
-    <p className="mt-2 text-2xl font-bold text-[#042352]">
-      {totalPhysicalUnits}
-    </p>
-  </div>
+          <p className="mt-2 text-2xl font-bold text-[#042352]">
+            {totalPhysicalUnits}
+          </p>
+        </div>
 
-  {/* SERVICEABLE UNITS */}
-  <div className="border border-green-200 bg-white p-4 shadow-sm">
-    <div className="flex items-center justify-between">
-      <p className="text-sm text-slate-500">
-        Serviceable Units
-      </p>
+        {/* SERVICEABLE UNITS */}
+        <div className="border border-green-200 bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-slate-500">Serviceable Units</p>
 
-      <CheckCircle2
-        size={50}
-        className="text-green-700"
-      />
-    </div>
+            <CheckCircle2 size={50} className="text-green-700" />
+          </div>
 
-    <p className="mt-2 text-2xl font-bold text-green-700">
-      {totalServiceable}
-    </p>
-  </div>
+          <p className="mt-2 text-2xl font-bold text-green-700">
+            {totalServiceable}
+          </p>
+        </div>
 
-  {/* UNSERVICEABLE UNITS */}
-  <div className="border border-red-200 bg-white p-4 shadow-sm">
-    <div className="flex items-center justify-between">
-      <p className="text-sm text-slate-500">
-        Unserviceable Units
-      </p>
+        {/* UNSERVICEABLE UNITS */}
+        <div className="border border-red-200 bg-white p-4 shadow-sm">
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-slate-500">Unserviceable Units</p>
 
-      <XCircle
-        size={50}
-        className="text-red-700"
-      />
-    </div>
+            <XCircle size={50} className="text-red-700" />
+          </div>
 
-    <p className="mt-2 text-2xl font-bold text-red-700">
-      {totalUnserviceable}
-    </p>
-  </div>
-
-</div>
-
+          <p className="mt-2 text-2xl font-bold text-red-700">
+            {totalUnserviceable}
+          </p>
+        </div>
+      </div>
 
       {/* INVENTORY TABLE */}
       <div className="overflow-hidden border border-slate-200 bg-white shadow-sm">
-
         {/* TABLE HEADER */}
         <div className="flex flex-col justify-between gap-2 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-bold text-[#042352]">
-              Property Records
-            </h2>
+            <h2 className="font-bold text-[#042352]">Property Records</h2>
 
             <p className="mt-1 text-xs text-slate-500">
               Showing {filteredRecords.length} of {records.length} records
@@ -587,10 +551,7 @@ export default function Inventory() {
           </div>
         ) : filteredRecords.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <Package
-              size={38}
-              className="mx-auto mb-3 text-slate-300"
-            />
+            <Package size={38} className="mx-auto mb-3 text-slate-300" />
 
             <p className="font-semibold text-slate-700">
               No property records found.
@@ -603,7 +564,6 @@ export default function Inventory() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1100px] text-left text-sm">
-
               {/* TABLE COLUMNS */}
               <thead className="bg-[#042352] text-xs uppercase tracking-wide text-white">
                 <tr>
@@ -620,16 +580,15 @@ export default function Inventory() {
 
               {/* TABLE ROWS */}
               <tbody className="divide-y divide-slate-100">
-
                 {paginatedRecords.map((record, index) => {
                   const status = getRecordStatus(record);
 
                   const serviceable = Number(
-                    record.physical_count_serviceable || 0
+                    record.physical_count_serviceable || 0,
                   );
 
                   const unserviceable = Number(
-                    record.physical_count_unserviceable || 0
+                    record.physical_count_unserviceable || 0,
                   );
 
                   const total = serviceable + unserviceable;
@@ -651,7 +610,8 @@ export default function Inventory() {
                         </p>
 
                         <p className="mt-1 text-xs text-slate-500">
-                          {record.unit_of_measure} · {total} physical unit{total !== 1 ? "s" : ""}
+                          {record.unit_of_measure} · {total} physical unit
+                          {total !== 1 ? "s" : ""}
                         </p>
                       </td>
 
@@ -691,7 +651,6 @@ export default function Inventory() {
                       {/* ACTIONS */}
                       <td className="px-4 py-4">
                         <div className="flex items-center justify-center gap-2">
-
                           <button
                             type="button"
                             onClick={() => handleEdit(record)}
@@ -709,13 +668,11 @@ export default function Inventory() {
                           >
                             <Trash2 size={15} />
                           </button>
-
                         </div>
                       </td>
                     </tr>
                   );
                 })}
-
               </tbody>
             </table>
           </div>
@@ -725,14 +682,13 @@ export default function Inventory() {
         {!loading && filteredRecords.length > 0 && (
           <div className="flex flex-col justify-between gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3 text-xs text-slate-500 sm:flex-row">
             <span>
-              Showing {startIndex + 1}–{endIndex} of {filteredRecords.length} property records
+              Showing {startIndex + 1}–{endIndex} of {filteredRecords.length}{" "}
+              property records
             </span>
 
             <span>
               Total physical units:{" "}
-              <strong className="text-slate-700">
-                {totalPhysicalUnits}
-              </strong>
+              <strong className="text-slate-700">{totalPhysicalUnits}</strong>
             </span>
           </div>
         )}
@@ -740,13 +696,11 @@ export default function Inventory() {
         {/* PAGINATION */}
         {!loading && filteredRecords.length > 0 && (
           <div className="flex flex-col items-center justify-between gap-4 border-t border-slate-200 bg-white px-5 py-4 sm:flex-row">
-
             <p className="text-xs font-medium text-slate-500">
               Page {currentPage} of {totalPages}
             </p>
 
             <div className="flex items-center gap-1.5">
-
               {/* PREVIOUS BUTTON */}
               <button
                 type="button"
@@ -761,31 +715,30 @@ export default function Inventory() {
               </button>
 
               {/* PAGE NUMBERS */}
-              {Array.from(
-                { length: totalPages },
-                (_, index) => index + 1
-              ).map((page) => (
-                <button
-                  key={page}
-                  type="button"
-                  onClick={() => setCurrentPage(page)}
-                  aria-current={currentPage === page ? "page" : undefined}
-                  className={`h-9 min-w-9 rounded-md border px-3 text-sm font-bold transition ${
-                    currentPage === page
-                      ? "border-yellow-400 bg-yellow-400 text-[#042352] shadow-sm"
-                      : "border-slate-300 bg-white text-slate-600 hover:border-yellow-400 hover:bg-yellow-50"
-                  }`}
-                >
-                  {page}
-                </button>
-              ))}
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                (page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => setCurrentPage(page)}
+                    aria-current={currentPage === page ? "page" : undefined}
+                    className={`h-9 min-w-9 rounded-md border px-3 text-sm font-bold transition ${
+                      currentPage === page
+                        ? "border-yellow-400 bg-yellow-400 text-[#042352] shadow-sm"
+                        : "border-slate-300 bg-white text-slate-600 hover:border-yellow-400 hover:bg-yellow-50"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ),
+              )}
 
               {/* NEXT BUTTON */}
               <button
                 type="button"
                 onClick={() =>
                   setCurrentPage((previous) =>
-                    Math.min(previous + 1, totalPages)
+                    Math.min(previous + 1, totalPages),
                   )
                 }
                 disabled={currentPage === totalPages}
@@ -794,11 +747,9 @@ export default function Inventory() {
                 <span>Next</span>
                 <ChevronRight size={16} />
               </button>
-
             </div>
           </div>
         )}
-
       </div>
 
       {/* ADD / UPDATE PROPERTY MODAL */}
@@ -815,7 +766,6 @@ export default function Inventory() {
       >
         <form onSubmit={handleSubmit}>
           <div className="space-y-6 p-6">
-
             {formError && (
               <div className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 {formError}
@@ -835,7 +785,6 @@ export default function Inventory() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-
                 <div>
                   <label className={labelClass}>
                     Office <span className="text-red-600">*</span>
@@ -928,7 +877,6 @@ export default function Inventory() {
                     required
                   />
                 </div>
-
               </div>
             </section>
 
@@ -966,7 +914,6 @@ export default function Inventory() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-
                 {/* SERVICEABLE */}
                 <div className="border border-green-200 bg-green-50 p-4">
                   <label className="mb-2 block text-sm font-semibold text-green-800">
@@ -1010,7 +957,6 @@ export default function Inventory() {
                     Actual broken or unusable items found.
                   </p>
                 </div>
-
               </div>
 
               {/* AUTOMATIC TOTAL */}
@@ -1056,12 +1002,10 @@ export default function Inventory() {
                 placeholder="Enter source, donation details, or other remarks..."
               />
             </section>
-
           </div>
 
           {/* MODAL FOOTER */}
           <div className="flex justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
-
             <button
               type="button"
               onClick={closeForm}
@@ -1082,11 +1026,9 @@ export default function Inventory() {
                   ? "Update Property"
                   : "Save Property"}
             </button>
-
           </div>
         </form>
       </Modal>
-
     </div>
   );
 }
