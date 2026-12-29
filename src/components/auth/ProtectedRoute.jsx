@@ -14,7 +14,7 @@ export default function ProtectedRoute() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-100">
         <p className="text-sm text-slate-600">
-          Loading PADADA-PEIMS...
+          Loading LOWER KATIPUNAN - PEIMS...
         </p>
       </div>
     );

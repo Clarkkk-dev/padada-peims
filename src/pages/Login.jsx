@@ -130,7 +130,7 @@ export default function Login() {
 
         {/* Footer */}
         <p className="mt-6 text-center text-xs text-slate-500">
-          PADADA-PEIMS · Administrator Access Only
+          LOWER KATIPUNAN - PEIMS · Administrator Access Only
         </p>
 
       </div>

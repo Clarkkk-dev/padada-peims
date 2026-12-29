@@ -544,7 +544,7 @@ export default function Offices() {
         description={
           editingId
             ? "Update the office information."
-            : "Enter the details of the office to register it in PADADA-PEIMS."
+            : "Enter the details of the office to register it in LOWER KATIPUNAN - PEIMS."
         }
         size="md"
       >
