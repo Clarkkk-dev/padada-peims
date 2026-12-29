@@ -1147,12 +1147,6 @@ export default function Reports() {
                           <div className="h-8 border-b border-black" />
                         )}
 
-                        {/* NOTED BY */}
-                        <div className="mt-8">
-                          <p className="mb-7">Noted By:</p>
-
-                          <div className="h-8 border-b border-black" />
-                        </div>
                       </div>
 
                       {/* APPROVED BY */}
